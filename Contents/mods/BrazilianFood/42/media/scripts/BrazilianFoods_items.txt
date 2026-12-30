@@ -1,0 +1,632 @@
+module BrazilianFood
+{
+    imports
+    {
+        Base,
+    }
+ 
+    /* ===================== BEBIDAS (FluidContainer) =====================
+       Precisam dos fluidos Guarana, GuaranaJesus, Dolly e Corote definidos
+       no arquivo de fluidos do mod (ainda falta). Capacidades sao estimativas. */
+ 
+    item Guarana
+    {
+        DisplayName = Guaraná,
+        DisplayCategory = Food,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = guarana,
+        EatType = Popcan,
+        StaticModel = BRFGuarana_Ground,
+        WorldStaticModel = BRFGuarana_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserMetalMedium,
+        FillFromLakeSound = GetWaterFromLakeSmall,
+        FillFromTapSound = GetWaterFromTapMetalMedium,
+        FillFromToiletSound = GetWaterFromToilet,
+        Tags = base:cookable;base:hasmetal;base:sealedbeveragecan,
+        component FluidContainer
+        {
+            ContainerName = CanPop,
+            Capacity = 0.3,
+            CustomDrinkSound = DrinkingFromCan,
+            Fluids
+            {
+                fluid = Guarana:1.0,
+            }
+        }
+    }
+ 
+    item GuaranaJesus
+    {
+        DisplayName = Guaraná Jesus,
+        DisplayCategory = Food,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = guarana_jesus,
+        EatType = Popcan,
+        StaticModel = BRFGuaranaJesus_Ground,
+        WorldStaticModel = BRFGuaranaJesus_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserMetalMedium,
+        FillFromLakeSound = GetWaterFromLakeSmall,
+        FillFromTapSound = GetWaterFromTapMetalMedium,
+        FillFromToiletSound = GetWaterFromToilet,
+        Tags = base:cookable;base:hasmetal;base:sealedbeveragecan,
+        component FluidContainer
+        {
+            ContainerName = CanPop,
+            Capacity = 0.3,
+            CustomDrinkSound = DrinkingFromCan,
+            Fluids
+            {
+                fluid = GuaranaJesus:1.0,
+            }
+        }
+    }
+ 
+    item Dolly
+    {
+        DisplayName = Dolly,
+        DisplayCategory = Food,
+        ItemType = base:normal,
+        Weight = 0.8,
+        Icon = dolly,
+        EatType = Bottle,
+        Packaged = true,
+        StaticModel = BRFDolly_Ground,
+        WorldStaticModel = BRFDolly_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserPlasticMedium,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapPlasticMedium,
+        FillFromToiletSound = GetWaterFromToilet,
+        Tags = base:cookablemicrowave,
+        component FluidContainer
+        {
+            ContainerName = BottlePlastic,
+            Capacity = 0.6,
+            CustomDrinkSound = DrinkingFromBottlePlastic,
+            Fluids
+            {
+                fluid = Dolly:1.0,
+            }
+        }
+    }
+ 
+    item CoroteFull
+    {
+        DisplayName = Corote,
+        DisplayCategory = Food,
+        ItemType = base:normal,
+        Weight = 0.7,
+        Icon = corote,
+        EatType = Bourbon,
+        Packaged = true,
+        StaticModel = BRFCorote_Ground,
+        WorldStaticModel = BRFCorote_Ground,
+        FillFromDispenserSound = GetWaterFromDispenserPlasticMedium,
+        FillFromLakeSound = GetWaterFromLakeBottle,
+        FillFromTapSound = GetWaterFromTapPlasticMedium,
+        FillFromToiletSound = GetWaterFromToilet,
+        Tags = base:cookablemicrowave,
+        component FluidContainer
+        {
+            ContainerName = BottlePlastic,
+            Capacity = 0.6,
+            CustomDrinkSound = DrinkingFromBottlePlastic,
+            Fluids
+            {
+                fluid = Corote:1.0,
+            }
+        }
+    }
+ 
+    /* ===================== COMIDAS ===================== */
+ 
+    item Acai
+    {
+        DisplayName = Açaí,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = acai,
+        Packaged = true,
+        ReplaceOnRotten = AcaiMelted,
+        DaysFresh = 1,
+        DaysTotallyRotten = 1,
+        HungerChange = -30,
+        UnhappyChange = -10,
+        Calories = 1680,
+        Carbohydrates = 180,
+        Lipids = 84,
+        Proteins = 26,
+        WorldStaticModel = BRFAcai_Ground,
+        Tags = base:goodfrozen,
+    }
+ 
+    item AcaiMelted
+    {
+        DisplayName = Açaí Derretido,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = acaiMelted,
+        Packaged = true,
+        HungerChange = -30,
+        Calories = 1680,
+        Carbohydrates = 180,
+        Lipids = 84,
+        Proteins = 26,
+        WorldStaticModel = BRFAcaiMelted_Ground,
+        DaysFresh = 2,
+        DaysTotallyRotten = 2,
+    }
+ 
+    item Fofura
+    {
+        DisplayName = Fofura,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = fofura,
+        CantBeFrozen = true,
+        Packaged = true,
+        HungerChange = -15,
+        Calories = 720,
+        Carbohydrates = 72,
+        Lipids = 45,
+        Proteins = 4.5,
+        CustomEatSound = EatingCrispy,
+        WorldStaticModel = BRFFofura_Ground,
+    }
+ 
+    item FarinhaTapioca
+    {
+        DisplayName = Farinha de Tapioca,
+        DisplayCategory = Food,
+        ItemType = base:drainable,
+        Weight = 1,
+        UseWhileEquipped = false,
+        UseDelta = 0.1,
+        Icon = farinha_tapioca,
+        WorldStaticModel = FarinhaTapioca_Ground,
+        Tags = base:farofa,
+    }
+ 
+    item PanwithUncookedTapioca
+    {
+        DisplayName = Frigideira com Tapioca,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Icon = PanFull,
+        DaysFresh = 2,
+        DaysTotallyRotten = 5,
+        WorldStaticModel = PanTapioca_Ground,
+        CookingSound = FryingFood,
+        CanEat = false,
+        IsCookable = true,
+        ReplaceOnUse = Pan,
+        MinutesToCook = 40,
+        MinutesToBurn = 110,
+        HungerChange = -15,
+        UnhappyChange = 10,
+        Calories = 189,
+        Carbohydrates = 11.2,
+        Lipids = 11.5,
+        Proteins = 9.6,
+        RemoveNegativeEffectOnCooked = true,
+        Tags = base:hasmetal,
+        ReplaceOnCooked = BrazilianFood.PanwithTapioca,
+    }
+ 
+    item PanwithTapioca
+    {
+        DisplayName = Frigideira com Tapioca,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Icon = PanFull,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        WorldStaticModel = PanTapioca_Ground,
+        CookingSound = FryingFood,
+        MinutesToCook = 10,
+        MinutesToBurn = 30,
+        CanEat = false,
+    }
+ 
+    item Tapioca
+    {
+        DisplayName = Tapioca,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = tapioca,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        HungerChange = -14,
+        Calories = 123,
+        Carbohydrates = 2,
+        Lipids = 8.33,
+        Proteins = 11,
+        WorldStaticModel = BRFTapiocaSalgada_Ground,
+    }
+ 
+    item TapiocaSalgada
+    {
+        DisplayName = Tapioca Salgada,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = tapiocaSalgada,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        HungerChange = -14,
+        Calories = 123,
+        Carbohydrates = 2,
+        Lipids = 8.33,
+        Proteins = 11,
+        WorldStaticModel = BRFTapiocaSalgada_Ground,
+        StaticModel = BRFTapiocaSalgada_Ground,
+    }
+ 
+    item TapiocaDoce
+    {
+        DisplayName = Tapioca Doce,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = tapiocaDoce,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        HungerChange = -14,
+        Calories = 123,
+        Carbohydrates = 2,
+        Lipids = 8.33,
+        Proteins = 11,
+        WorldStaticModel = BRFTapiocaDoce_Ground,
+        StaticModel = BRFTapiocaDoce_Ground,
+    }
+ 
+    item Pacoquinha
+    {
+        DisplayName = Paçoquinha,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.1,
+        Icon = pacoquinha,
+        HungerChange = -2,
+        UnhappyChange = -10,
+        ThirstChange = 10,
+        Calories = 60,
+        Carbohydrates = 15,
+        Lipids = 0,
+        Proteins = 0,
+        WorldStaticModel = BRFPacoquinha_Ground,
+        StaticModel = BRFPacoquinha_Ground,
+    }
+ 
+    item PotOfFeijaoPreto
+    {
+        DisplayName = Panela de Feijão,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 3,
+        Icon = PotFull,
+        CookingSound = BoilingFood,
+        EatType = Pot,
+        IsCookable = true,
+        ReplaceOnUse = Pot,
+        DangerousUncooked = true,
+        HungerChange = -20,
+        ThirstChange = -20,
+        UnhappyChange = 30,
+        Calories = 310,
+        Carbohydrates = 26.3,
+        Lipids = 14.5,
+        Proteins = 3.8,
+        ReplaceOnCooked = BrazilianFood.PotOfFeijaoPretoCozido,
+        MinutesToCook = 50,
+        MinutesToBurn = 100,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        CanEat = false,
+        CustomContextMenu = Drink,
+        CustomEatSound = EatingSoup,
+        StaticModel = CookingPot,
+        WorldStaticModel = PanelaFeijaoPreto_Ground,
+        Tags = base:hasmetal,
+    }
+ 
+    item PotOfFeijaoPretoCozido
+    {
+        DisplayName = Panela de Feijão Preto,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 3,
+        Icon = PotFull,
+        CookingSound = BoilingFood,
+        EatType = Pot,
+        ReplaceOnUse = Pot,
+        MinutesToCook = 50,
+        MinutesToBurn = 100,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        HungerChange = -40,
+        ThirstChange = -40,
+        UnhappyChange = -20,
+        Calories = 202,
+        Carbohydrates = 25,
+        Lipids = 4.5,
+        Proteins = 14,
+        CustomContextMenu = Drink,
+        CustomEatSound = EatingSoup,
+        StaticModel = CookingPot,
+        WorldStaticModel = PanelaFeijaoPreto_Ground,
+        Tags = base:hasmetal,
+    }
+ 
+    item Feijoada
+    {
+        DisplayName = Feijoada,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 3,
+        Icon = PotFull,
+        CookingSound = BoilingFood,
+        EatType = Pot,
+        ReplaceOnUse = Pot,
+        MinutesToCook = 10,
+        MinutesToBurn = 20,
+        DaysFresh = 3,
+        DaysTotallyRotten = 5,
+        HungerChange = -60,
+        ThirstChange = -50,
+        UnhappyChange = -30,
+        Calories = 232,
+        Carbohydrates = 45,
+        Lipids = 4.5,
+        Proteins = 14,
+        CustomContextMenu = Drink,
+        CustomEatSound = EatingSoup,
+        StaticModel = CookingPot,
+        WorldStaticModel = PanelaFeijaoPreto_Ground,
+        Tags = base:hasmetal,
+    }
+ 
+    item Yoki
+    {
+        DisplayName = Yoki,
+        DisplayCategory = Food,
+        ItemType = base:drainable,
+        Weight = 1,
+        UseWhileEquipped = false,
+        UseDelta = 0.1,
+        Icon = yoki,
+        WorldStaticModel = Yoki_Ground,
+        Tags = base:farofa,
+        EvolvedRecipe = BRFFeijoada:5,
+    }
+ 
+    item PaoDeQueijoCongelado
+    {
+        DisplayName = Pão de Queijo,
+        DisplayCategory = Food,
+        ItemType = base:drainable,
+        Weight = 1,
+        UseWhileEquipped = false,
+        UseDelta = 0.1,
+        Icon = paodequeijo,
+        WorldStaticModel = PaoDeQueijo_Ground,
+    }
+ 
+    item DoughOfPaoDeQueijo
+    {
+        DisplayName = Bandeja de Pão de Queijo,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.9,
+        Icon = BakingTray_CookiesBaked,
+        IsCookable = true,
+        ReplaceOnUse = BakingTray,
+        MinutesToCook = 40,
+        MinutesToBurn = 60,
+        DaysFresh = 7,
+        DaysTotallyRotten = 30,
+        HungerChange = -23,
+        UnhappyChange = -60,
+        Calories = 1020,
+        Carbohydrates = 150,
+        Lipids = 54,
+        Proteins = 12,
+        CustomEatSound = EatingCrispy,
+        WorldStaticModel = BakingTray_PaoDeQueijo,
+    }
+ 
+    item PipocaDoce
+    {
+        DisplayName = Pipoca Doce,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = pipocaDoce,
+        HungerChange = -10,
+        UnhappyChange = -10,
+        ThirstChange = 20,
+        Calories = 200,
+        Carbohydrates = 30,
+        Lipids = 8,
+        WorldStaticModel = PipocaDoce_Ground,
+    }
+ 
+    item BolachaDoce
+    {
+        DisplayName = Bolacha Doce,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = bolachaDoce,
+        HungerChange = -10,
+        UnhappyChange = -10,
+        ThirstChange = 10,
+        Calories = 100,
+        Carbohydrates = 30,
+        Lipids = 8,
+        WorldStaticModel = BRFBolachaDoce_Ground,
+    }
+ 
+    item Bis
+    {
+        DisplayName = Bis,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = bis,
+        EvolvedRecipe = Cake:20;PieSweet:20;ConeIcecream:5,
+        FoodType = NoExplicit,
+        Packaged = true,
+        HungerChange = -20,
+        UnhappyChange = -10,
+        Calories = 850,
+        Carbohydrates = 110,
+        Lipids = 66,
+        Proteins = 10,
+        WorldStaticModel = BRFBis_Ground,
+    }
+ 
+    item MassaBolinhoCaipira
+    {
+        DisplayName = Massa de Bolinho Caipira,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.3,
+        Icon = Dough,
+        IsCookable = false,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        WorldStaticModel = BreadDough,
+    }
+ 
+    item BolinhoCaipira
+    {
+        DisplayName = Bolinho Caipira,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = bolinhoCaipira,
+        UnhappyChange = 40,
+        ThirstChange = 20,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        IsCookable = true,
+        RemoveNegativeEffectOnCooked = true,
+        MinutesToCook = 15,
+        MinutesToBurn = 25,
+        HungerChange = -15,
+        Calories = 110,
+        Carbohydrates = 10,
+        Lipids = 5.33,
+        Proteins = 7,
+        WorldStaticModel = BRFBolinhoCaipira,
+        StaticModel = BRFBolinhoCaipiraStatic,
+    }
+ 
+    item MassaCoxinha
+    {
+        DisplayName = Massa de Coxinha,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.5,
+        Icon = Dough,
+        IsCookable = false,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        WorldStaticModel = BreadDough,
+    }
+ 
+    item CoxinhaCrua
+    {
+        DisplayName = Coxinha,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = coxinha,
+        UnhappyChange = 30,
+        ThirstChange = 20,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        IsCookable = true,
+        RemoveNegativeEffectOnCooked = true,
+        MinutesToCook = 15,
+        MinutesToBurn = 25,
+        HungerChange = -15,
+        Calories = 110,
+        Carbohydrates = 10,
+        Lipids = 5.33,
+        Proteins = 7,
+        WorldStaticModel = BRFCoxinha,
+        StaticModel = BRFCoxinha,
+        ReplaceOnCooked = BrazilianFood.Coxinha,
+    }
+ 
+    item Coxinha
+    {
+        DisplayName = Coxinha,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = coxinha,
+        UnhappyChange = -30,
+        ThirstChange = 5,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        HungerChange = -20,
+        Calories = 120,
+        Carbohydrates = 15,
+        Lipids = 6.33,
+        Proteins = 6,
+        WorldStaticModel = BRFCoxinha,
+        StaticModel = BRFCoxinha,
+    }
+ 
+    item MassaBrigadeiro
+    {
+        DisplayName = Massa de Brigadeiro,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.2,
+        Icon = Dough,
+        UnhappyChange = -5,
+        ThirstChange = 60,
+        DaysFresh = 3,
+        DaysTotallyRotten = 6,
+        IsCookable = true,
+        RemoveNegativeEffectOnCooked = true,
+        MinutesToCook = 10,
+        MinutesToBurn = 15,
+        HungerChange = -15,
+        Calories = 110,
+        Carbohydrates = 10,
+        Lipids = 5.33,
+        Proteins = 7,
+        WorldStaticModel = BRFMassaBrigadeiro_Ground,
+    }
+ 
+    item Brigadeiro
+    {
+        DisplayName = Brigadeiro,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 0.1,
+        Icon = brigadeiro,
+        FoodType = NoExplicit,
+        Packaged = true,
+        HungerChange = -5,
+        UnhappyChange = -20,
+        ThirstChange = 20,
+        Calories = 80,
+        Carbohydrates = 10,
+        Lipids = 6,
+        Proteins = 1,
+        WorldStaticModel = BRFBrigadeiro_Ground,
+        StaticModel = BRFBrigadeiro_Ground,
+    }
+}
+ 

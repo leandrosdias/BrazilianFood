@@ -1,0 +1,144 @@
+module Base
+{
+    fluid Guarana
+    {
+        ColorReference = Cola,
+        DisplayName = Fluid_Name_Guarana,
+        Categories
+        {
+            Beverage,
+        }
+        Properties
+        {
+            fatigueChange = -2.0,
+            HungerChange = -12.0,
+            StressChange = 0.0,
+            ThirstChange = -30.0,
+            UnhappyChange = -10.0,
+            Calories = 467.0,
+            Carbohydrates = 130.0,
+            Lipids = 0.0,
+            Proteins = 0.0,
+            alcohol = 0.0,
+            fluReduction = 0.0,
+            painReduction = 0.0,
+            enduranceChange = 0.0,
+            foodSicknessChange = 0,
+        }
+        BlendWhiteList
+        {
+            whitelist = true,
+            categories
+            {
+                Beverage,
+            }
+        }
+    }
+ 
+    fluid GuaranaJesus
+    {
+        ColorReference = Pink,
+        DisplayName = Fluid_Name_GuaranaJesus,
+        Categories
+        {
+            Beverage,
+        }
+        Properties
+        {
+            fatigueChange = -2.0,
+            HungerChange = -12.0,
+            StressChange = 0.0,
+            ThirstChange = -30.0,
+            UnhappyChange = -10.0,
+            Calories = 467.0,
+            Carbohydrates = 130.0,
+            Lipids = 0.0,
+            Proteins = 0.0,
+            alcohol = 0.0,
+            fluReduction = 0.0,
+            painReduction = 0.0,
+            enduranceChange = 0.0,
+            foodSicknessChange = 0,
+        }
+        BlendWhiteList
+        {
+            whitelist = true,
+            categories
+            {
+                Beverage,
+            }
+        }
+    }
+ 
+    fluid Dolly
+    {
+        ColorReference = Cola,
+        DisplayName = Fluid_Name_Dolly,
+        Categories
+        {
+            Beverage,
+        }
+        Properties
+        {
+            fatigueChange = -2.0,
+            HungerChange = -12.0,
+            StressChange = 0.0,
+            ThirstChange = -30.0,
+            UnhappyChange = -10.0,
+            Calories = 400.0,
+            Carbohydrates = 104.0,
+            Lipids = 0.0,
+            Proteins = 0.0,
+            alcohol = 0.0,
+            fluReduction = 0.0,
+            painReduction = 0.0,
+            enduranceChange = 0.0,
+            foodSicknessChange = 0,
+        }
+        BlendWhiteList
+        {
+            whitelist = true,
+            categories
+            {
+                Beverage,
+            }
+        }
+    }
+ 
+    fluid Corote
+    {
+        ColorReference = Purple,
+        DisplayName = Fluid_Name_Corote,
+        Categories
+        {
+            Beverage,
+            Alcoholic,
+        }
+        Properties
+        {
+            fatigueChange = 0.0,
+            HungerChange = -20.0,
+            StressChange = 0.0,
+            ThirstChange = -20.0,
+            UnhappyChange = -10.0,
+            Calories = 1500.0,
+            Carbohydrates = 0.0,
+            Lipids = 0.0,
+            Proteins = 0.0,
+            alcohol = 0.15,
+            fluReduction = 0.0,
+            painReduction = 0.0,
+            enduranceChange = 0.0,
+            foodSicknessChange = 0,
+        }
+        BlendWhiteList
+        {
+            whitelist = true,
+            categories
+            {
+                Beverage,
+            }
+        }
+    }
+}
+ 

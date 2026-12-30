@@ -1,0 +1,46 @@
+module Base
+{
+    evolvedrecipe BRFTapiocaSalgada
+    {
+        BaseItem = BrazilianFood.Tapioca,
+        MaxItems = 5,
+        ResultItem = BrazilianFood.TapiocaSalgada,
+        Template = Sandwich,
+        Name = Make Savory Tapioca,
+        CanAddSpicesEmpty = true,
+    }
+ 
+    evolvedrecipe BRFTapiocaDoce
+    {
+        BaseItem = BrazilianFood.Tapioca,
+        MaxItems = 5,
+        ResultItem = BrazilianFood.TapiocaDoce,
+        Template = Pancakes,
+        Name = Make Sweet Tapioca,
+        CanAddSpicesEmpty = true,
+    }
+ 
+    evolvedrecipe BRFFeijaoPreto
+    {
+        BaseItem = Base.Pot,
+        MaxItems = 6,
+        ResultItem = BrazilianFood.PotOfFeijaoPreto,
+        Template = Soup,
+        Cookable = true,
+        Name = Make Black Beans,
+        CanAddSpicesEmpty = true,
+        MinimumWater = 0.9,
+    }
+ 
+    evolvedrecipe BRFFeijoada
+    {
+        BaseItem = BrazilianFood.PotOfFeijaoPretoCozido,
+        MaxItems = 6,
+        ResultItem = BrazilianFood.Feijoada,
+        Template = Soup,
+        Cookable = true,
+        Name = Make Feijoada,
+        CanAddSpicesEmpty = true,
+    }
+}
+ 

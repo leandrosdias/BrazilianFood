@@ -1,0 +1,180 @@
+module BrazilianFood
+{
+    imports
+    {
+        Base,
+    }
+ 
+    craftRecipe FazerTapioca
+    {
+        timedAction = Making,
+        time = 20,
+        category = Cooking,
+        xpAward = Cooking:3,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 [Base.Spatula] mode:keep,
+            item 1 [Base.Pan] mode:destroy,
+            item 1 [BrazilianFood.FarinhaTapioca],
+        }
+        outputs
+        {
+            item 1 BrazilianFood.PanwithUncookedTapioca,
+        }
+    }
+ 
+    craftRecipe RemoverTapioca
+    {
+        timedAction = Making,
+        time = 10,
+        category = Cooking,
+        xpAward = Cooking:3,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 [Base.Spatula] mode:keep,
+            item 1 [BrazilianFood.PanwithTapioca] mode:destroy,
+        }
+        outputs
+        {
+            item 1 BrazilianFood.Tapioca,
+            item 1 Base.Pan,
+        }
+    }
+ 
+    craftRecipe FazerBandejaPaoDeQueijo
+    {
+        timedAction = Making,
+        time = 20,
+        category = Cooking,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 tags[base:mixingutensil] mode:keep,
+            item 1 [Base.BakingTray] mode:destroy,
+            item 1 [BrazilianFood.PaoDeQueijoCongelado],
+        }
+        outputs
+        {
+            item 1 BrazilianFood.DoughOfPaoDeQueijo,
+        }
+    }
+ 
+    craftRecipe FazerMassaBolinhoCaipira
+    {
+        timedAction = Making,
+        time = 50,
+        category = Cooking,
+        xpAward = Cooking:10,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 tags[base:mixingutensil] mode:keep,
+            item 1 [Base.Bowl] mode:keep,
+            item 1 [Base.RollingPin] mode:keep,
+            -fluid 1.0 [Water],
+            item 1 [Base.Cornflour2],
+        }
+        outputs
+        {
+            item 1 BrazilianFood.MassaBolinhoCaipira,
+        }
+    }
+ 
+    craftRecipe FazerBolinhoCaipiraCarne
+    {
+        timedAction = Making,
+        time = 20,
+        category = Cooking,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 [BrazilianFood.MassaBolinhoCaipira],
+            item 1 [Base.MincedMeat],
+        }
+        outputs
+        {
+            item 10 BrazilianFood.BolinhoCaipira,
+        }
+    }
+ 
+    craftRecipe FazerMassaCoxinha
+    {
+        timedAction = Making,
+        time = 50,
+        category = Cooking,
+        xpAward = Cooking:10,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 tags[base:mixingutensil] mode:keep,
+            item 1 [Base.Bowl] mode:keep,
+            item 1 [Base.RollingPin] mode:keep,
+            -fluid 1.0 [Water],
+            item 1 [Base.Flour2],
+            -fluid 0.25 [CowMilk],
+            item 1 [Base.Butter],
+        }
+        outputs
+        {
+            item 1 BrazilianFood.MassaCoxinha,
+        }
+    }
+ 
+    craftRecipe FazerCoxinha
+    {
+        timedAction = Making,
+        time = 20,
+        category = Cooking,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 [BrazilianFood.MassaCoxinha],
+            item 1 [Base.Chicken],
+        }
+        outputs
+        {
+            item 10 BrazilianFood.CoxinhaCrua,
+        }
+    }
+ 
+    craftRecipe FazerMassaBrigadeiro
+    {
+        timedAction = Making,
+        time = 20,
+        category = Cooking,
+        xpAward = Cooking:10,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 tags[base:mixingutensil] mode:keep,
+            item 1 [Base.Bowl] mode:keep,
+            item 1 [Base.Butter],
+            item 1 [Base.CannedMilkOpen],
+            item 1 [Base.Chocolate],
+        }
+        outputs
+        {
+            item 1 BrazilianFood.MassaBrigadeiro,
+        }
+    }
+ 
+    craftRecipe FazerBrigadeiro
+    {
+        timedAction = Making,
+        time = 30,
+        category = Cooking,
+        tags = InHandCraft;Cooking,
+        inputs
+        {
+            item 1 [Base.Spoon] mode:keep,
+            item 1 [BrazilianFood.MassaBrigadeiro],
+        }
+        outputs
+        {
+            item 12 BrazilianFood.Brigadeiro,
+        }
+    }
+}
+ 
